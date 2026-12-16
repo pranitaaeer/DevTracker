@@ -1,13 +1,36 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Build ke waqt ESLint warnings/errors ignore karne ke liye:
+
   eslint: {
     ignoreDuringBuilds: true,
   },
-  // Build ke waqt TypeScript errors ignore karne ke liye:
+
   typescript: {
     ignoreBuildErrors: true,
+  },
+
+  async headers() {
+    return [
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: 'https://dev-tracker-beryl.vercel.app',
+          },
+          {
+            key: 'Access-Control-Allow-Methods',
+            value: 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+          },
+          {
+            key: 'Access-Control-Allow-Headers',
+            value: 'Content-Type, Authorization, apikey',
+          },
+        ],
+      },
+    ];
   },
 };
 
